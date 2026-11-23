@@ -1,4 +1,5 @@
 
+
 const button = document.querySelector('#load-btn')
 const output = document.querySelector('#output')
 
@@ -7,6 +8,21 @@ interface Post {
     title:string
     body:string
 }
+
+const isPost = (item: unknown): item is Post => (
+    typeof item === 'object' &&
+    item !== null &&
+    'id' in item &&
+    typeof item.id === 'number' &&
+    'title' in item &&
+    typeof item.title === 'string' &&
+    'body' in item &&
+    typeof item.body === 'string' 
+)
+
+const isPostArray = (data: unknown): data is Post[] => (
+    Array.isArray(data) && data.every(isPost)
+)
 
 const handleClick = async() => {
 
@@ -19,7 +35,11 @@ const handleClick = async() => {
             throw new Error(`HTTP error: ${res.status}`)
         } 
 
-        const data:Post[] = await res.json()
+        const data:unknown = await res.json()
+        
+        if (!isPostArray(data)) {
+            throw new Error(`Invalid response format ${JSON.stringify(data)}`)
+        }
 
         output.textContent = data
             .slice(0,5)
@@ -27,7 +47,8 @@ const handleClick = async() => {
             .join('\n')
         
     } catch (error) {
-        output.textContent = `Error fetching posts: ${error}`
+        const message = error instanceof Error ? error.message: String(error)
+        output.textContent = `Error fetching posts: ${message}`
     }
 }
 
