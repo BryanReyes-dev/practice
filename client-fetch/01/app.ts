@@ -9,6 +9,12 @@ interface Post {
     body:string
 }
 
+if(!button) {
+    throw new Error('Error: Button element is missing from the DOM')
+} else if (!output) {
+    throw new Error('Error: Output is missinf fromt he DOM')
+}
+
 const isPost = (item: unknown): item is Post => (
     typeof item === 'object' &&
     item !== null &&
@@ -26,7 +32,7 @@ const isPostArray = (data: unknown): data is Post[] => (
 
 const handleClick = async() => {
 
-    if (!button || !output) return
+    
     output.textContent = 'Loading...'
 
     try{
@@ -52,12 +58,5 @@ const handleClick = async() => {
     }
 }
 
-if (!button) {
-    console.error('Error: No button element found')
+button.addEventListener('click', handleClick)
     
-} else if (!output) {
-    console.error('Error: No output element found')
-} else {
-    button.addEventListener('click', handleClick)
-    
-}
