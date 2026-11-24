@@ -87,7 +87,7 @@ const server = https.createServer(options, (req, res) => {
         break
 
         case 'POST':
-            if (parsedUrl.pathname == '/tasks') {
+            if (parsedUrl.pathname === '/tasks') {
 
                 let rawBody = ''
                 req.on('data', (chunk: Buffer) => {
