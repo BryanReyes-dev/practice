@@ -85,7 +85,6 @@ const server = https.createServer(options, (req, res) => {
         }
         
         break
-
         case 'POST':
             if (parsedUrl.pathname === '/tasks') {
 
@@ -125,7 +124,7 @@ const server = https.createServer(options, (req, res) => {
             }
             
             break
-        case 'DELETE': {
+        case 'DELETE': 
             if (parsedUrl.pathname.startsWith('/tasks/')) {
                 const idStr = parsedUrl.pathname.slice('/tasks/'.length)
                 const id = Number(idStr)
@@ -151,7 +150,7 @@ const server = https.createServer(options, (req, res) => {
             }
             break
         }
-    }
+    
     res.writeHead(404, {'Content-Type': 'application/json'})
     res.end(JSON.stringify({error: 'Not found'}))
     
