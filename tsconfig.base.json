@@ -1,0 +1,10 @@
+
+{
+  "compilerOptions": {
+    "strict": true,
+    "moduleDetection": "force",
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "skipLibCheck": true
+  }
+}
