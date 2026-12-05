@@ -1,0 +1,16 @@
+{
+  "name": "fullstack-loop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently --kill-others -n CLIENT,SERVER \"vp -C client dev\" \"tsx watch server/server.ts\"",
+    "dev:client": "vp -C client dev",
+    "dev:server": "tsx watch server/server.ts",
+    "typecheck:client": "tsc --noEmit -p client/tsconfig.json",
+    "typecheck:server": "tsc --noEmit -p server/tsconfig.json"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.15"
+  }
+}
